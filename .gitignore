@@ -1,0 +1,71 @@
+# Virtual Environment
+signlang/
+venv/
+env/
+ENV/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.pyc
+.pyo
+.pyd
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Model Files (Large)
+*.h5
+*.pkl
+*.joblib
+
+# Training Logs and Data
+Logs/
+MP_Data/
+*.log
+
+# Environment Variables
+.env
+.env.local
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# TensorFlow
+.tensorflow/
+*.pb
+
+# Pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Misc
+*.xlsx
+*.csv
+.tmp/
+temp/
+
+signlang/
