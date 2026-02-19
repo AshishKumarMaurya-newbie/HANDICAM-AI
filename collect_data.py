@@ -14,7 +14,7 @@ DATA_PATH = os.path.join('MP_Data')
 
 # Actions that we try to detect
 actions = np.array(['Hello', 'Thanks', 'Bye'])
-# actions = np.array(['Hello']) # <--- NEW (Only record Hello)
+# actions = np.array(['Bye']) # <--- NEW (Only record Hello)
 # Thirty videos worth of data
 no_sequences = 30
 

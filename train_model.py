@@ -1,10 +1,10 @@
 import numpy as np
 import os
 from sklearn.model_selection import train_test_split
-from tensorflow.keras.utils import to_categorical
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense
-from tensorflow.keras.callbacks import ModelCheckpoint
+from tensorflow.keras.utils import to_categorical# type: ignore
+from tensorflow.keras.models import Sequential# type: ignore
+from tensorflow.keras.layers import LSTM, Dense, Dropout# type: ignore
+from tensorflow.keras.callbacks import ModelCheckpoint# type: ignore
 
 # --- CONFIGURATION ---
 DATA_PATH = os.path.join('MP_Data') 
@@ -38,13 +38,23 @@ y = to_categorical(labels).astype(int)
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.05)
 
+# Calculate class weights to handle any class imbalance
+from sklearn.utils.class_weight import compute_class_weight
+class_weights = compute_class_weight('balanced', classes=np.unique(np.argmax(y_train, axis=1)), y=np.argmax(y_train, axis=1))
+class_weight_dict = {i: class_weights[i] for i in range(len(class_weights))}
+
 # --- 2. BUILD MODEL ---
 model = Sequential()
 model.add(LSTM(64, return_sequences=True, activation='relu', input_shape=(30,1662)))
+model.add(Dropout(0.2))
 model.add(LSTM(128, return_sequences=True, activation='relu'))
+model.add(Dropout(0.2))
 model.add(LSTM(64, return_sequences=False, activation='relu'))
+model.add(Dropout(0.2))
 model.add(Dense(64, activation='relu'))
+model.add(Dropout(0.2))
 model.add(Dense(32, activation='relu'))
+model.add(Dropout(0.2))
 model.add(Dense(actions.shape[0], activation='softmax'))
 
 model.compile(optimizer='Adam', loss='categorical_crossentropy', metrics=['categorical_accuracy'])
@@ -56,7 +66,7 @@ checkpoint = ModelCheckpoint('action.h5', monitor='categorical_accuracy', verbos
 
 print("Starting training...")
 # Train for fewer epochs since we know it peaks early
-model.fit(X_train, y_train, epochs=200, callbacks=[checkpoint])
+model.fit(X_train, y_train, epochs=200, callbacks=[checkpoint], class_weight=class_weight_dict, validation_data=(X_test, y_test))
 
 print("Training finished.") 
 print("The file 'action.h5' contains the BEST version (probably from Epoch 40-50).")
